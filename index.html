@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONY ELECTRONICS</title>
+
+  <!-- Primary styles -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- AOS (scroll reveals) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <meta name="theme-color" content="#050816">
+  <style> :root{color-scheme: dark;} </style>
+</head>
+<body>
+
+  <!-- Loading screen -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="spinner"></div>
+      <div class="loading-text">Loading SONY ELECTRONICS</div>
+    </div>
+  </div>
+
+  <!-- Floating particles canvas (background) -->
+  <canvas id="particles-canvas" class="particles-canvas"></canvas>
+
+  <!-- Animated intro fullscreen -->
+  <section id="intro" class="intro">
+    <div class="intro-inner">
+      <div class="rings">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+      </div>
+
+      <h1 class="intro-title">
+        <span class="glow">SONY</span>
+        <span class="glow thin">ELECTRONICS</span>
+      </h1>
+
+      <p class="intro-subtitle">Future of Electronics</p>
+
+      <button id="enterBtn" class="enter-btn">WEL COME</button>
+    </div>
+  </section>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container">
+      <div class="nav-left">
+        <button id="hamburger" class="hamburger" aria-label="Open menu"><i class="fa fa-bars"></i></button>
+        <a href="index.html" class="logo">SONY ELECTRONICS</a>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="products.html" class="nav-link">Products</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme"><i class="fa fa-moon"></i></button>
+        <button id="searchToggle" class="icon-btn search-toggle"><i class="fa fa-search"></i></button>
+      </div>
+    </nav>
+
+    <!-- animated search bar -->
+    <div class="search-wrap" id="searchWrap">
+      <input id="searchInput" class="search-box" placeholder="Search products..." />
+      <button id="searchClose" class="icon-btn"><i class="fa fa-times"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / showcase area (after intro) -->
+    <section class="hero">
+      <div class="hero-content container" data-aos="fade-up">
+        <h2 class="hero-heading"><span class="typing">Premium Futuristic Electronics</span></h2>
+        <p class="hero-lead">25+ years of experience</p>
+
+        <div class="hero-ctas">
+          <a href="products.html" class="btn primary">Explore Products</a>
+          <a href="contact.html" class="btn ghost">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features container" data-aos="fade-up" data-aos-delay="150">
+      <div class="feature-card">
+        <i class="fa-solid fa-fan"></i>
+        <h3>Premium Fans</h3>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-lightbulb"></i>
+        <h3>LED Lights</h3>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-plug"></i>
+        <h3>Electrical Accessories</h3>
+      </div>
+    </section>
+
+    <!-- Store Gallery -->
+    <section class="image-slider-section container" data-aos="fade-up" data-aos-delay="180">
+      <h2 class="section-title">Store Gallery</h2>
+      <div class="image-slider">
+        <div class="slides">
+          <div class="slide"><img src="assets/images/BEARINGS.webp" alt="Shop Image 1"></div>
+          <div class="slide"><img src="assets/images/CEELING LIGHRS.webp" alt="Shop Image 2"></div>
+          <div class="slide"><img src="assets/images/CEELINGFANS.jpg" alt="Shop Image 3"></div>
+          <div class="slide"><img src="assets/images/CELLING LIGHT.jpg" alt="Shop Image 4"></div>
+          <div class="slide"><img src="assets/images/CHARGEER.jpg" alt="Shop Image 5"></div>
+          <div class="slide"><img src="assets/images/COOLER JALI.webp" alt="Shop Image 6"></div>
+        </div>
+        <div class="slider-dots"></div>
+      </div>
+    </section>
+
+    <!-- All Products -->
+    <section class="products-preview container" data-aos="fade-up" data-aos-delay="200">
+      <h2 class="section-title">Our Complete Product Range</h2>
+
+      <input type="text" id="searchInput" placeholder="Search Products..." class="search-box">
+
+      <div class="product-grid" id="productGrid">
+
+        <!-- Bearings -->
+        <div class="product-card" data-product="bearings">
+          <div class="card-image-wrap">
+            <img src="assets/images/BEARINGS.webp" alt="Bearings" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Bearings</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Heavy-duty bearings for industrial use</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Bearings')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Ceiling Lights -->
+        <div class="product-card" data-product="ceiling-lights">
+          <div class="card-image-wrap">
+            <img src="assets/images/CEELING LIGHRS.webp" alt="Ceiling Lights" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Ceiling Lights</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> LED ceiling lights, energy-efficient</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Ceiling Lights')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Ceiling Fans -->
+        <div class="product-card" data-product="ceiling-fans">
+          <div class="card-image-wrap">
+            <img src="assets/images/CEELINGFANS.jpg" alt="Ceiling Fans" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Ceiling Fans</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> High-speed, silent operation fans</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Ceiling Fans')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Ceiling Light -->
+        <div class="product-card" data-product="ceiling-light">
+          <div class="card-image-wrap">
+            <img src="assets/images/CELLING LIGHT.jpg" alt="Ceiling Light" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Ceiling Light</h3>
+            <p class="price">call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Modern design, adjustable brightness</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Ceiling Light')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Charger -->
+        <div class="product-card" data-product="charger">
+          <div class="card-image-wrap">
+            <img src="assets/images/CHARGEER.jpg" alt="Charger" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Fast Charger</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Fast charging, multiple ports</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Fast Charger')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Cooler Jali -->
+        <div class="product-card" data-product="cooler-jali">
+          <div class="card-image-wrap">
+            <img src="assets/images/COOLER JALI.webp" alt="Cooler Jali" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Cooler Jali</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Premium quality cooler parts</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Cooler Jali')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Current Wires -->
+        <div class="product-card" data-product="current-wires">
+          <div class="card-image-wrap">
+            <img src="assets/images/CURRENT WIRES.jpeg" alt="Current Wires" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Current Wires</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Heavy-duty copper wires</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Current Wires')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Decoration Lightings -->
+        <div class="product-card" data-product="decoration-lightings">
+          <div class="card-image-wrap">
+            <img src="assets/images/DECORATION LIGHTINGS.jpg" alt="Decoration Lightings" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Decoration Lights</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Colorful LED strings, remote control</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Decoration Lights')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Fans -->
+        <div class="product-card" data-product="fans">
+          <div class="card-image-wrap">
+            <img src="assets/images/FANS.webp" alt="Fans" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Electric Fans</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Compact, powerful cooling fans</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Electric Fans')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- FM Radio -->
+        <div class="product-card" data-product="fm-radio">
+          <div class="card-image-wrap">
+            <img src="assets/images/FM-RADIO.webp" alt="FM Radio" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>FM Radio</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Portable, crystal clear sound</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('FM Radio')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Full HW Battery Kit -->
+        <div class="product-card" data-product="hw-battery-kit">
+          <div class="card-image-wrap">
+            <img src="assets/images/FULL KIT OF HW BATTERY.webp" alt="HW Battery Kit" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Battery Kit</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Complete battery set with charger</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Battery Kit')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Gate Lights -->
+        <div class="product-card" data-product="gate-lights">
+          <div class="card-image-wrap">
+            <img src="assets/images/GATE LIGHTS.jpg" alt="Gate Lights" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Gate Lights</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Weather-resistant outdoor lights</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Gate Lights')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Glu Gun -->
+        <div class="product-card" data-product="glu-gun">
+          <div class="card-image-wrap">
+            <img src="assets/images/GLU GUN.webp" alt="Glu Gun" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Hot Glue Gun</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Fast heating, precision application</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Hot Glue Gun')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Home Decoration -->
+        <div class="product-card" data-product="home-decoration">
+          <div class="card-image-wrap">
+            <img src="assets/images/HOME DECORATION.jpeg" alt="Home Decoration" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Home Decor Items</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Premium decorative pieces</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Home Decor Items')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Home Lightings Function -->
+        <div class="product-card" data-product="home-lightings">
+          <div class="card-image-wrap">
+            <img src="assets/images/HOME LIGHTINGS FUNCTION.webp" alt="Home Lights" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Smart Home Lights</h3>
+            <p class="price">₹ call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> IoT enabled, app controlled</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Smart Home Lights')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Iron Box -->
+        <div class="product-card" data-product="iron-box">
+          <div class="card-image-wrap">
+            <img src="assets/images/IRON BOX.jpg" alt="Iron Box" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Iron Box</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Heavy-duty, temperature control</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Iron Box')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Lights -->
+        <div class="product-card" data-product="lights">
+          <div class="card-image-wrap">
+            <img src="assets/images/LIGHTIGS.jpg" alt="Lights" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>LED Lights</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Energy-efficient, long life</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('LED Lights')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Mic -->
+        <div class="product-card" data-product="mic">
+          <div class="card-image-wrap">
+            <img src="assets/images/MIC.webp" alt="Microphone" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Microphone</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Professional grade, clear audio</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Microphone')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Mini Fan -->
+        <div class="product-card" data-product="mini-fan">
+          <div class="card-image-wrap">
+            <img src="assets/images/MINI FAN.webp" alt="Mini Fan" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Mini Fan</h3>
+            <p class="price">₹ call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Portable, USB powered</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Mini Fan')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Mixer Jars -->
+        <div class="product-card" data-product="mixer-jars">
+          <div class="card-image-wrap">
+            <img src="assets/images/MIXXY JARS.webp" alt="Mixer Jars" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Mixer Jars</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Durable, food-grade plastic</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Mixer Jars')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Motor -->
+        <div class="product-card" data-product="motor">
+          <div class="card-image-wrap">
+            <img src="assets/images/motor-1st.jpg" alt="Motor" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Electric Motor</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> High torque, reliable performance</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Electric Motor')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Multi Color Lighting -->
+        <div class="product-card" data-product="multi-color-lights">
+          <div class="card-image-wrap">
+            <img src="assets/images/MULTI COLOR LIGTINH.webp" alt="Multi Color Lights" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Multi Color Lights</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> RGB, programmable effects</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Multi Color Lights')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Plug Box -->
+        <div class="product-card" data-product="plug-box">
+          <div class="card-image-wrap">
+            <img src="assets/images/PLUG BOX.jpg" alt="Plug Box" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Plug Box</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Multiple outlets, surge protection</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Plug Box')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Radio -->
+        <div class="product-card" data-product="radio">
+          <div class="card-image-wrap">
+            <img src="assets/images/RADIO.jpg" alt="Radio" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Portable Radio</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Battery powered, excellent range</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Portable Radio')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Remote Controls -->
+        <div class="product-card" data-product="remotes">
+          <div class="card-image-wrap">
+            <img src="assets/images/REMOTES ALL MODELS.png" alt="Remote Controls" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Universal Remotes</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Works with all major brands</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Universal Remotes')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Rotating Lights -->
+        <div class="product-card" data-product="rotating-lights">
+          <div class="card-image-wrap">
+            <img src="assets/images/ROTATING LIGHTS MULTI COLOR.webp" alt="Rotating Lights" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Rotating Lights</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> 360° rotation, color changing</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Rotating Lights')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Speakers -->
+        <div class="product-card" data-product="speakers">
+          <div class="card-image-wrap">
+            <img src="assets/images/SPEAKERS.jpg" alt="Speakers" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Audio Speakers</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Stereo sound, wireless connectivity</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Audio Speakers')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Star Decorations -->
+        <div class="product-card" data-product="star-decorations">
+          <div class="card-image-wrap">
+            <img src="assets/images/STAR DECORATIONS.jpg" alt="Star Decorations" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Star Decorations</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> LED stars, color options available</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Star Decorations')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Street Lights -->
+        <div class="product-card" data-product="street-lights">
+          <div class="card-image-wrap">
+            <img src="assets/images/STREET LIGHTS.jpg" alt="Street Lights" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Street Lights</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Solar powered, all-weather</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Street Lights')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Switch Box -->
+        <div class="product-card" data-product="switch-box">
+          <div class="card-image-wrap">
+            <img src="assets/images/SWITCH BOX.webp" alt="Switch Box" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Switch Box</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Modern design, durable</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Switch Box')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Table Fans -->
+        <div class="product-card" data-product="table-fans">
+          <div class="card-image-wrap">
+            <img src="assets/images/TABLE FANS.jpeg" alt="Table Fans" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Table Fans</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Compact size, powerful motor</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Table Fans')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Tube Lights -->
+        <div class="product-card" data-product="tube-lights">
+          <div class="card-image-wrap">
+            <img src="assets/images/TUBE LIGHTS.jpg" alt="Tube Lights" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Tube Lights</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Energy-efficient, flicker-free</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Tube Lights')">Enquire</button>
+          </div>
+        </div>
+
+        <!-- Water Heaters -->
+        <div class="product-card" data-product="water-heaters">
+          <div class="card-image-wrap">
+            <img src="assets/images/WATER HEATERS.jpg" alt="Water Heaters" class="product-img">
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Water Heaters</h3>
+            <p class="price">₹call for price</p>
+            <button class="toggle-btn" onclick="toggleDetails(this)">📋 Details</button>
+            <div class="product-details hidden">
+              <p><strong>Specs:</strong> Energy-efficient, fast heating</p>
+              <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button class="btn primary" onclick="openWhatsApp('Water Heaters')">Enquire</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating WhatsApp quick enquiry -->
+  <button id="whatsappFloat" class="whatsapp-float" aria-label="WhatsApp Enquiry">
+    <i class="fab fa-whatsapp"></i>
+  </button>
+
+  <!-- Back to top -->
+  <button id="backTop" class="back-top" title="Back to top"><i class="fa fa-arrow-up"></i></button>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h3>SONY ELECTRONICS</h3>
+        <p>Modern Electronics &amp; Electrical Store</p>
+      </div>
+
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: GSAP, AOS, utilities -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <!-- Main site script -->
+  <script src="js/script.js"></script>
+</body>
+</html>
